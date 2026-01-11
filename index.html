@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Gatti ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Georgia',serif}
+body{
+  background:linear-gradient(180deg,#0f0c29,#302b63,#24243e);
+  color:#fff;text-align:center;overflow-x:hidden
+}
+section{
+  min-height:100vh;padding:60px 20px;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center
+}
+p{max-width:720px;line-height:1.8;font-size:18px;opacity:.92}
+h1,h2{margin-bottom:20px}
+.fade{opacity:0;transform:translateY(30px);transition:2s}
+.show{opacity:1;transform:translateY(0)}
+.countdown{font-size:26px;color:#ffb6c1;margin-top:20px}
+.heart{font-size:42px;animation:pulse 1.5s infinite;margin:20px 0}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.gallery{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.gallery img{
+  width:260px;height:340px;object-fit:cover;
+  border-radius:14px;box-shadow:0 0 18px rgba(255,182,193,.6)
+}
+.lock{
+  position:fixed;inset:0;background:#000;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;z-index:10
+}
+footer{
+  padding:50px 20px;background:rgba(0,0,0,.35);font-size:16px
+}
+.whatsapp{
+  display:inline-block;margin-top:20px;
+  padding:12px 22px;background:#25D366;
+  color:#fff;border-radius:30px;
+  text-decoration:none;font-weight:bold
+}
+audio{display:none}
+</style>
+</head>
+
+<body>
+
+<!-- 🔒 LOCK SCREEN -->
+<div class="lock" id="lock">
+  <h1>⏳ Waiting for your special day</h1>
+  <div class="countdown" id="countdown"></div>
+  <p style="margin-top:15px;opacity:.8">Only for my Gatti ❤️</p>
+</div>
+
+<!-- 🎶 BACKGROUND MUSIC -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c4c3c20db5.mp3" type="audio/mp3">
+</audio>
+
+<!-- 💔 INTRO -->
+<section class="fade">
+  <p id="type1"></p>
+</section>
+
+<!-- ❤️ MAIN REVEAL -->
+<section class="fade">
+  <h1 id="type2"></h1>
+  <p id="type3"></p>
+  <div class="heart">❤️</div>
+  <p><em>My cute, dramatic, forever Gatti 💖</em></p>
+</section>
+
+<!-- 📸 PHOTO MEMORIES -->
+<section class="fade">
+  <h2>Our Memories 💕</h2>
+  <div class="gallery">
+    <img src="PHOTO_1.jpg" alt="Memory 1">
+    <img src="PHOTO_2.jpg" alt="Memory 2">
+    <img src="PHOTO_3.jpg" alt="Memory 3">
+  </div>
+</section>
+
+<!-- 💍 WORD MEMORIES -->
+<section class="fade">
+  <p>
+    That first look… my heart decided 💔➡️❤️<br><br>
+    We fought, we laughed, we got dramatic 😄<br>
+    but never stopped choosing each other.<br><br>
+    With you, even silence feels full of love ❤️<br><br>
+    No matter the storms,<br>
+    no matter the distance,<br>
+    <strong>my heart chooses you.</strong><br>
+    Every. Single. Time.
+  </p>
+</section>
+
+<!-- 🎁 FINAL -->
+<section class="fade">
+  <p>
+    This isn’t just a birthday surprise…<br><br>
+    It’s proof that somewhere in this world,<br>
+    there’s a man whose heart<br>
+    beats only for you ❤️
+  </p>
+  <div class="heart">💖</div>
+  <p><strong>You are my today, my tomorrow, my forever.</strong></p>
+</section>
+
+<!-- 📞 CONTACT -->
+<footer>
+  <p>
+    Made with endless love by<br>
+    <strong>Mustafa ❤️</strong><br><br>
+    📧 mustufa2879@gmail.com<br>
+    📱 Always just one message away<br>
+  </p>
+
+  <!-- WhatsApp Button -->
+  <a class="whatsapp" 
+     href="https://wa.me/917405314972" 
+     target="_blank">
+     💬 Message Me on WhatsApp or call me also wait to connect vpn
+  </a>
+
+  <p style="margin-top:25px;opacity:.85">
+    If you ever feel sad,<br>
+    miss me,<br>
+    or need love…<br>
+    come back here 💕
+  </p>
+</footer>
+
+<script>
+// 🎂 COUNTDOWN LOCK
+const birthday=new Date("2026-01-25T00:00:00").getTime();
+const countdown=document.getElementById("countdown");
+const lock=document.getElementById("lock");
+
+setInterval(()=>{
+  const now=new Date().getTime();
+  const diff=birthday-now;
+
+  lock.style.dislay="none";
+
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor(diff/(1000*60*60)%24);
+  const m=Math.floor(diff/(1000*60)%60);
+
+  countdown.innerHTML=`${d} Days • ${h} Hours • ${m} Minutes`;
+},1000);
+
+// ✍️ TYPEWRITER
+function typeText(el,text,speed=45){
+  let i=0;
+  const timer=setInterval(()=>{
+    el.innerHTML+=text.charAt(i);
+    i++;
+    if(i>=text.length)clearInterval(timer);
+  },speed);
+}
+
+typeText(
+  document.getElementById("type1"),
+  "Before this day began, the world was missing something… and my heart knew exactly what it was.",
+  40
+);
+
+setTimeout(()=>{
+  typeText(document.getElementById("type2"),
+  "Happy Birthday, Gatti 🎂❤️",60);
+
+  typeText(document.getElementById("type3"),
+  "You didn’t just enter my life — you changed it.\n\nYou became my chaos, my calm, my smile, my safe place.\n\nIf loving you is a habit,\nI never want to quit.",35);
+},3500);
+
+// ✨ FADE ON SCROLL
+const sections=document.querySelectorAll(".fade");
+window.addEventListener("scroll",()=>{
+  sections.forEach(sec=>{
+    if(sec.getBoundingClientRect().top<window.innerHeight-100){
+      sec.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
